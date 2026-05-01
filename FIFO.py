@@ -1,35 +1,18 @@
 import random
 import threading
 
-randomVAR = random.randint(1, 10)
 
-def FIFO():
-    task={
-        "Init sys":{
-            "Quantum":randomVAR,
-            "C":randomVAR,
-            "t":randomVAR
-        },
-        "Init Ouros IA":{
-            "Quantum":randomVAR,
-            "C":randomVAR,
-            "t":randomVAR
-        },
-        "Init Attack and Defender OUROIA":{
-            "Quantum":randomVAR,
-            "C":randomVAR,
-            "t":randomVAR
-        },
-        "Init Booster":{
-            "Quantum":randomVAR,
-            "C":randomVAR,
-            "t":randomVAR
-        }
-    
+def randomValues():
+    return{
+        "Quantum":random.randint(1, 10),
+        "C":random.randint(1, 10),
+        "t": random.randint(1, 10)
     }
+def FIFO():
+    taskNames = ["Init SYS", "Init Ouros IA", "Init Attack and Defender OUROIA","Booster"]
+    task = {taskName:randomValues() for taskName in taskNames}
     
-    print(task.items())
-
+    return task
 
 while True:
     try:
