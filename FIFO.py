@@ -1,25 +1,39 @@
 import random
 import threading
-
-
+import time
+Fr= 0
+Ew = 0
+Pn = 0
+Xx = 0
 def randomValues():
     return{
-        "Quantum":random.randint(1, 10),
-        "C":random.randint(1, 10),
-        "t": random.randint(1, 10)
+        "Quantum":random.randint(0, 10),
+        "C":random.randint(0, 10),
+        "t": random.randint(0, 10)
     }
 def FIFO():
+    global Pn, Fr, Ew, Xx
     taskNames = ["Init SYS", "Init Ouros IA", "Init Attack and Defender OUROIA","Booster"]
     task = {taskName:randomValues() for taskName in taskNames}
-    for taskN, Parameters in task.items():
-        print(taskN,":")
-        for paramName, valor in Parameters.items():
-            print(paramName, "=",valor)
     
-    ordenadas = sorted(task.items(), key= lambda x: x[1]["Quantum"])
-    
+    ordenadas = sorted(task.items(), key= lambda x: x[1]["C"])
+ 
     for name, valores in ordenadas:
-        print(f"Ejecutando{name} - Quantum{valores['Quantum']}")
+        
+        timer=valores["t"]
+        c =valores["C"] + 1 if valores["C"] != 0 else valores["C"]
+        Xx = c+timer
+
+        
+        
+        print(f"Ejecutando{name} - C:{valores['C']} - Time:{timer}")
+        print("X:",Xx)
+        time.sleep(timer)
+    
+        
+        #print(f"Tiempo de Respuesta: {Fr}")
+        #print(f"Tiempo de Espera: {Fr}")
+
 
 while True:
     try:
