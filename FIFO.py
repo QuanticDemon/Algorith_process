@@ -11,8 +11,15 @@ def randomValues():
 def FIFO():
     taskNames = ["Init SYS", "Init Ouros IA", "Init Attack and Defender OUROIA","Booster"]
     task = {taskName:randomValues() for taskName in taskNames}
+    for taskN, Parameters in task.items():
+        print(taskN,":")
+        for paramName, valor in Parameters.items():
+            print(paramName, "=",valor)
     
-    return task
+    ordenadas = sorted(task.items(), key= lambda x: x[1]["Quantum"])
+    
+    for name, valores in ordenadas:
+        print(f"Ejecutando{name} - Quantum{valores['Quantum']}")
 
 while True:
     try:
